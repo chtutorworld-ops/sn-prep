@@ -60,12 +60,12 @@ function render(){if(!ROWS){$('days').innerHTML='<p class="empty">Нажми «�
 
 function uaName(u){u=u||'';const os=/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac OS/.test(u)?'Mac':/Linux/.test(u)?'Linux':'?';
   const br=/YaBrowser/.test(u)?'Яндекс Браузер':/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Firefox/.test(u)?'Firefox':/CriOS|Chrome/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'браузер';return os+', '+br}
-function devices(){const D={};ROWS.forEach(r=>{if(!r.dev)return;const x=D[r.dev]=D[r.dev]||{first:r.at,last:r.at,n:0,pages:new Set(),ua:'',geo:new Set(),ticks:0};
-  x.first=Math.min(x.first,r.at);x.last=Math.max(x.last,r.at);if(r.k==='open'){const v=pj(r.v);x.n++;x.pages.add(r.t);if(v.ua)x.ua=v.ua;if(v.geo)x.geo.add(v.geo)}else x.ticks++});
+function devices(){const D={};ROWS.forEach(r=>{if(!r.dev)return;const x=D[r.dev]=D[r.dev]||{first:r.at,last:r.at,n:0,pages:new Set(),ua:'',geo:new Set(),net:new Set(),ih:new Set(),ticks:0};
+  x.first=Math.min(x.first,r.at);x.last=Math.max(x.last,r.at);if(r.k==='open'){const v=pj(r.v);x.n++;x.pages.add(r.t);if(v.ua)x.ua=v.ua;if(v.geo)x.geo.add(v.geo);if(v.net)x.net.add(v.net);if(v.ih)x.ih.add(v.ih)}else x.ticks++});
   const L=Object.entries(D).sort((a,b)=>a[1].first-b[1].first);
   if(!L.length){$('devs').innerHTML='';return}
   $('devs').innerHTML=`<div class="devs"><h3>Устройства, с которых открывали сайт: ${L.length}</h3>`+
    (L.length>2?'<p class="warn">Больше двух устройств или браузеров. Возможно, Соня поделилась ссылкой, или открывала сайт в новом браузере / режиме инкогнито.</p>':'<p class="sub">Каждый браузер считается отдельным устройством. Обычно у Сони 1–2 (телефон и компьютер).</p>')+
-   L.map(([id,x],i)=>`<div class="dv"><span><b>${i+1}. ${esc(uaName(x.ua))}</b> · ${esc([...x.geo].join('; ')||'город неизвестен')} · заходов ${x.n} · галочек и блоков ${x.ticks}</span><span class="tm">с ${tm(x.first)} по ${tm(x.last)}</span></div>`).join('')+'</div>'}
+   (()=>{const ih=new Set(),geo=new Set();L.forEach(([,x])=>{x.ih.forEach(h=>ih.add(h));x.geo.forEach(g=>geo.add(g))});return `<p class="sub">Разных подключений (IP): ${ih.size} · городов: ${geo.size}${geo.size?' ('+esc([...geo].join('; '))+')':''}. Инкогнито каждый раз даёт новое «устройство», поэтому смотри и на город с сетью: если они совпадают с Сониными, это, скорее всего, она сама.</p>`})()+L.map(([id,x],i)=>`<div class="dv"><span><b>${i+1}. ${esc(uaName(x.ua))}</b> · ${esc([...x.geo].join('; ')||'город неизвестен')} · ${esc([...x.net].join('; ')||'сеть неизвестна')} · IP: ${x.ih.size} · заходов ${x.n} · галочек и блоков ${x.ticks}</span><span class="tm">с ${tm(x.first)} по ${tm(x.last)}</span></div>`).join('')+'</div>'}
 $('go').onclick=load;render();if(KEY&&!ROWS)load();if(!KEY)askKey();
 </script></body></html>
