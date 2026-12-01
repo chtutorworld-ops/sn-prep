@@ -1,0 +1,71 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Соня: прогресс</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#151413);--card:light-dark(#fff,#1f1d1b);--ink:light-dark(#191714,#f1ede6);--mute:light-dark(#6a645c,#a8a196);--line:light-dark(#e6e1d8,#34302b);--red:light-dark(#c8102e,#ff5a6e);--jade:light-dark(#0f6b5c,#4fc7ad);--jt:light-dark(#e3f1ed,#16302a);--gold:light-dark(#9a6a00,#e0b24a);--gt:light-dark(#f7efdf,#2d2616)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 60px}
+.top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:end;margin-bottom:18px}
+h1{margin:0;font-size:32px;letter-spacing:-.02em}.sub{color:var(--mute);font-size:14px}
+.btn{border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:11px 20px;font:700 15px Inter,sans-serif;cursor:pointer}
+.btn[disabled]{opacity:.6}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:18px}
+.nums div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.nums b{display:block;font-size:30px;line-height:1.1}.nums span{font-size:13px;color:var(--mute)}
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:10px}
+.day.full{border-left:6px solid var(--jade)}.day.none{opacity:.75}
+.dh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}.dh h3{margin:0;font-size:18px}
+.dh .c{font-weight:700}.dh .c.ok{color:var(--jade)}.dh .c.mid{color:var(--gold)}.dh .c.no{color:var(--red)}
+.row{display:grid;grid-template-columns:22px 1fr auto;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.row:first-of-type{border-top:0}.row .tm{color:var(--mute);font-size:13px;white-space:nowrap}
+.row.cr{grid-template-columns:22px 1fr auto}.st{color:var(--gold);font-weight:700}
+.note{background:var(--gt);border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:15px}
+.keybox{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.keybox input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:15px Inter,sans-serif;background:var(--bg);color:var(--ink)}
+.empty{color:var(--mute)}
+.devs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:14px}.devs h3{margin:0 0 6px;font-size:18px}.devs .warn{color:var(--red);font-weight:700}.dv{display:grid;grid-template-columns:1fr auto;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}.dv:first-of-type{border-top:0}
+</style></head><body><div class="wrap">
+<div class="top"><div><h1>Соня: прогресс</h1><div class="sub">Галочки из расписания и результаты карточек. Данные обновляются только по кнопке.</div></div>
+<div style="text-align:right"><button class="btn" id="go">↻ Обновить</button><div class="sub" id="stamp"></div></div></div>
+<div id="msg"></div><div class="nums" id="nums"></div><div id="devs"></div><div id="days"></div></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MO=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],WD=['вс','пн','вт','ср','чт','пт','сб'];
+let KEY='',ROWS=null;
+try{const m=location.hash.match(/k=([A-Za-z0-9]+)/);if(m){localStorage.setItem('sn-kab-key',m[1]);history.replaceState(null,'',location.pathname)}KEY=localStorage.getItem('sn-kab-key')||'';ROWS=JSON.parse(localStorage.getItem('sn-kab-rows')||'null')}catch(e){}
+const tm=a=>{const d=new Date(a);return d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})};
+const pj=v=>{try{return JSON.parse(v)}catch(e){return {}}};
+function msg(t){$('msg').innerHTML=t?'<div class="note">'+t+'</div>':''}
+function askKey(){msg('Нужен ключ кабинета (он в ссылке, которую прислал Claude). Можно вставить сюда:<div class="keybox"><input id="ki" placeholder="ключ"><button class="btn" id="ko">Сохранить</button></div>');$('ko').onclick=()=>{KEY=$('ki').value.trim();try{localStorage.setItem('sn-kab-key',KEY)}catch(e){}msg('');load()}}
+async function load(){if(!KEY)return askKey();const b=$('go');b.disabled=true;b.textContent='Загружаю…';
+  try{const r=await fetch('https://sonya-progress.ch-tutor-world.workers.dev/api/all?t='+Date.now(),{headers:{'X-Key':KEY},cache:'no-store'});if(r.status===401){KEY='';try{localStorage.removeItem('sn-kab-key')}catch(e){}return askKey()}
+    const j=await r.json();ROWS=j.rows;try{localStorage.setItem('sn-kab-rows',JSON.stringify(ROWS))}catch(e){}msg('')}
+  catch(e){msg('Не получилось загрузить. Показаны последние сохранённые данные.')}
+  finally{b.disabled=false;b.textContent='↻ Обновить';render()}}
+function render(){if(!ROWS){$('days').innerHTML='<p class="empty">Нажми «Обновить».</p>';return}
+  const last=ROWS.length?Math.max(...ROWS.map(r=>r.at)):0;$('stamp').textContent=last?'последняя активность Сони: '+tm(last):'Соня ещё ничего не отмечала';
+  const ticks={},cards={},opens={};
+  ROWS.slice().reverse().forEach(r=>{if(r.k==='tick'){const v=pj(r.v);(ticks[r.d]=ticks[r.d]||{n:v.n||0,it:{}});ticks[r.d].n=v.n||ticks[r.d].n;ticks[r.d].it[r.i]={on:!!v.on,t:r.t,at:r.at}}
+    else if(r.k==='cards'){const d=new Date(r.at),dk=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');(cards[dk]=cards[dk]||[]).push(r)}});
+  const now=new Date(),todayK=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  const days=[];for(let d=new Date(2026,11,2);d<=new Date(2027,0,11);d.setDate(d.getDate()+1)){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(k>todayK)break;days.push([k,new Date(d)])}
+  let allN=0,allD=0,full=0;
+  const h=days.reverse().map(([k,d])=>{const T=ticks[k]||{n:0,it:{}},on=Object.values(T.it).filter(x=>x.on),C=cards[k]||[];
+    allN+=T.n;allD+=on.length;if(T.n&&on.length>=T.n)full++;
+    const cl=!T.n?'none':on.length>=T.n?'full':'';const c=!T.n?'<span class="c no">нет отметок</span>':`<span class="c ${on.length>=T.n?'ok':on.length?'mid':'no'}">${on.length} из ${T.n}</span>`;
+    return `<div class="day ${cl}"><div class="dh"><h3>${d.getDate()} ${MO[d.getMonth()]}, ${WD[d.getDay()]}</h3>${c}</div>`+
+      on.sort((a,b)=>a.at-b.at).map(x=>`<div class="row"><span>✅</span><span>${esc(x.t)}</span><span class="tm">${tm(x.at)}</span></div>`).join('')+
+      C.map(r=>{const v=pj(r.v);return `<div class="row cr"><span>🃏</span><span>${esc(r.t)}${v.mode==='star'?' (повтор ошибок)':''}: ${v.len} слов${v.e!=null?', ошибок '+v.e:''} · <span class="st">★ в блоке осталось ${v.stars}</span></span><span class="tm">${tm(r.at)}</span></div>`}).join('')+`</div>`}).join('');
+  $('nums').innerHTML=`<div><b>${allD} / ${allN}</b><span>заданий отмечено (по дням, где Соня что-то отмечала)</span></div><div><b>${full}</b><span>дней сделано полностью</span></div><div><b>${Math.max(0,Math.ceil((new Date(2027,0,12)-now)/864e5))}</b><span>дней до экзамена</span></div>`;
+  $('days').innerHTML=h||'<p class="empty">Пока пусто.</p>';devices()}
+
+function uaName(u){u=u||'';const os=/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac OS/.test(u)?'Mac':/Linux/.test(u)?'Linux':'?';
+  const br=/YaBrowser/.test(u)?'Яндекс Браузер':/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Firefox/.test(u)?'Firefox':/CriOS|Chrome/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'браузер';return os+', '+br}
+function devices(){const D={};ROWS.forEach(r=>{if(!r.dev)return;const x=D[r.dev]=D[r.dev]||{first:r.at,last:r.at,n:0,pages:new Set(),ua:'',geo:new Set(),ticks:0};
+  x.first=Math.min(x.first,r.at);x.last=Math.max(x.last,r.at);if(r.k==='open'){const v=pj(r.v);x.n++;x.pages.add(r.t);if(v.ua)x.ua=v.ua;if(v.geo)x.geo.add(v.geo)}else x.ticks++});
+  const L=Object.entries(D).sort((a,b)=>a[1].first-b[1].first);
+  if(!L.length){$('devs').innerHTML='';return}
+  $('devs').innerHTML=`<div class="devs"><h3>Устройства, с которых открывали сайт: ${L.length}</h3>`+
+   (L.length>2?'<p class="warn">Больше двух устройств или браузеров. Возможно, Соня поделилась ссылкой, или открывала сайт в новом браузере / режиме инкогнито.</p>':'<p class="sub">Каждый браузер считается отдельным устройством. Обычно у Сони 1–2 (телефон и компьютер).</p>')+
+   L.map(([id,x],i)=>`<div class="dv"><span><b>${i+1}. ${esc(uaName(x.ua))}</b> · ${esc([...x.geo].join('; ')||'город неизвестен')} · заходов ${x.n} · галочек и блоков ${x.ticks}</span><span class="tm">с ${tm(x.first)} по ${tm(x.last)}</span></div>`).join('')+'</div>'}
+$('go').onclick=load;render();if(KEY&&!ROWS)load();if(!KEY)askKey();
+</script></body></html>
