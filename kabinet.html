@@ -113,14 +113,19 @@ function compute(){
     const near=cand.filter(c=>c[1].tick&&c[1].tick>=s.at-6e4&&c[1].tick<=s.last+18e5).sort((a,b)=>a[1].tick-b[1].tick)[0];
     const pick=near||cand.find(c=>off(c)===0&&!c[1].tick)||cand.find(c=>off(c)>0&&!c[1].tick)||cand.find(c=>off(c)<0&&!c[1].tick);
     if(pick)pick[1].card=s});
-  S.forEach((d,i)=>d.forEach(x=>{const ts=[x.tick,x.card&&x.card.last].filter(Boolean);x.done=ts.length?Math.min(...ts):null;x.late=x.done?dayDiff(new Date(x.done),dt(i)):null}));
+  // снимок всех галочек с устройства Сони (приходит при открытии расписания): спасает отметки, которые не дошли по одной
+  const snap={};ROWS.filter(r=>r.k==='sync').sort((a,b)=>a.at-b.at).forEach(r=>{snap[r.dev||'?']=pj(r.v).tk||{}});
+  const SN={};Object.values(snap).forEach(tk=>Object.entries(tk).forEach(([k,a])=>(a||[]).forEach(j=>{(SN[k]=SN[k]||new Set()).add(+j)})));
+  S.forEach((d,i)=>{const sn=SN[dk(dt(i))];if(sn)d.forEach((x,j)=>{if(sn.has(j))x.snap=1})});
+  S.forEach((d,i)=>d.forEach(x=>{const ts=[x.tick,x.card&&x.card.last].filter(Boolean);x.done=ts.length?Math.min(...ts):null;x.late=x.done?dayDiff(new Date(x.done),dt(i)):null;
+    if(!x.done&&x.snap){x.done=1;x.snapOnly=1;x.late=null}}));
   const ti=dayDiff(today,dt(0));
   return {S,ti,N}}
 
 function stat(d){const n=d.length,k=d.filter(x=>x.done).length;return {n,k,cl:!n?'fut':k>=n?'full':k?'part':'none',late:d.some(x=>x.done&&x.late>0)}}
 function render(){
   if(!ROWS){$('cal').innerHTML='<p class="empty" style="grid-column:1/-1">Нажми «Обновить результаты».</p>';return}
-  const real=ROWS.filter(r=>r.k!=='open'),last=real.length?Math.max(...real.map(r=>r.at)):0;
+  const real=ROWS.filter(r=>r.k!=='open'&&r.k!=='sync'),last=real.length?Math.max(...real.map(r=>r.at)):0;
   $('stamp').textContent=(last?'Соня последний раз занималась '+tmS(last):'Соня ещё ничего не делала')+($('stamp').dataset.upd?' · обновлено '+$('stamp').dataset.upd:'');
   const {S,ti,N}=compute();
   let due=0,dn=0,debt=0,debtDays=[],lateN=0,fullD=0,pastD=0,left=0;
@@ -149,8 +154,9 @@ function day(S,i,ti){const d=dt(i),s=stat(S[i]),fut=i>ti;
   const chip=fut?`<span class="chip fut">ещё впереди</span>`:s.k>=s.n?`<span class="chip full">сделано всё</span>`:s.k?`<span class="chip part">сделано ${s.k} из ${s.n}</span>`:`<span class="chip none">ничего не сделано</span>`;
   $('det').innerHTML=`<div class="dh"><h3>День ${i+1} · ${d.getDate()} ${MO[d.getMonth()]}, ${WD[d.getDay()]}</h3>${chip}</div>`+S[i].map(x=>{
     let ds='';
-    if(x.done){const w=new Date(x.done),when=x.late>0?`<span class="late">⏰ сделано позже: ${tmS(x.done)}</span>`:x.late<0?`<span class="ontime">сделано заранее: ${tmS(x.done)}</span>`:`<span class="ontime">вовремя, ${p2(w.getHours())}:${p2(w.getMinutes())}</span>`;
-      const how=x.tick?'':' · галочку не поставила, засчитано по карточкам';ds=when+how}
+    if(x.snapOnly)ds='<span class="ontime">отмечено галочкой у Сони</span> · когда именно, неизвестно: отметка не дошла сразу (интернет)';
+    else if(x.done){const w=new Date(x.done),when=x.late>0?`<span class="late">⏰ сделано позже: ${tmS(x.done)}</span>`:x.late<0?`<span class="ontime">сделано заранее: ${tmS(x.done)}</span>`:`<span class="ontime">вовремя, ${p2(w.getHours())}:${p2(w.getMinutes())}</span>`;
+      const how=x.tick||x.snap?'':' · галочку не поставила, засчитано по карточкам';ds=when+how}
     else ds=fut?'':i===ti?'пока не сделано':'<span class="miss">не сделано</span>';
     if(x.card){const r=x.card.runs,full=r.find(v=>v.mode!=='star'),lastS=r[r.length-1].stars;
       ds+='<br>Карточки: '+(full?`прошла ${full.len} ${sl(full.len)}, ошибок с первого раза ${full.e}`:`повторила слова с ошибками (★): ${r[0].len} ${sl(r[0].len)}`)+(lastS!=null?(lastS?` · ещё не выучено ${lastS} ${sl(lastS)}`:' · все ошибки исправила ✓'):'')}
@@ -158,7 +164,7 @@ function day(S,i,ti){const d=dt(i),s=stat(S[i]),fut=i>ti;
    `<div class="hint">Задание засчитывается своему дню плана, даже если Соня сделала его в другой день. Пройденная колода карточек засчитывается сама, без галочки.</div>`}
 
 function acts(S){const by={};
-  S.forEach((d,i)=>d.forEach(x=>{if(!x.done)return;const k=dk(new Date(x.done));(by[k]=by[k]||{n:0,days:new Set()}).n++;by[k].days.add(i)}));
+  S.forEach((d,i)=>d.forEach(x=>{if(!x.done||x.snapOnly)return;const k=dk(new Date(x.done));(by[k]=by[k]||{n:0,days:new Set()}).n++;by[k].days.add(i)}));
   const ks=Object.keys(by).sort().reverse();
   $('acts').innerHTML=ks.length?ks.map(k=>{const[y,m,dd]=k.split('-');return `<div class="act"><b>${+dd} ${MS[m-1]}</b><span>сделала ${by[k].n} зад. · за дни плана: ${[...by[k].days].sort((a,b)=>a-b).map(i=>dS(dt(i))).join(', ')}</span></div>`}).join(''):'<p class="empty">Пока ничего.</p>'}
 
