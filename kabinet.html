@@ -1,73 +1,166 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Кабинет учителя: Соня</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#151413);--card:light-dark(#fff,#1f1d1b);--ink:light-dark(#191714,#f1ede6);--mute:light-dark(#6a645c,#a8a196);--line:light-dark(#e6e1d8,#34302b);--red:light-dark(#c8102e,#ff5a6e);--jade:light-dark(#0f6b5c,#4fc7ad);--jt:light-dark(#e3f1ed,#16302a);--gold:light-dark(#9a6a00,#e0b24a);--gt:light-dark(#f7efdf,#2d2616)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 60px}
-.top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:end;margin-bottom:18px}
-h1{margin:0;font-size:32px;letter-spacing:-.02em}.sub{color:var(--mute);font-size:14px}
-.btn{border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:11px 20px;font:700 15px Inter,sans-serif;cursor:pointer}
-.btn[disabled]{opacity:.6}
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:18px}
-.nums div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.nums b{display:block;font-size:30px;line-height:1.1}.nums span{font-size:13px;color:var(--mute)}
-.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:10px}
-.day.full{border-left:6px solid var(--jade)}.day.none{opacity:.75}
-.dh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}.dh h3{margin:0;font-size:18px}
-.dh .c{font-weight:700}.dh .c.ok{color:var(--jade)}.dh .c.mid{color:var(--gold)}.dh .c.no{color:var(--red)}
-.row{display:grid;grid-template-columns:22px 1fr auto;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
-.row:first-of-type{border-top:0}.row .tm{color:var(--mute);font-size:13px;white-space:nowrap}
-.row.cr{grid-template-columns:22px 1fr auto}.st{color:var(--gold);font-weight:700}
-.note{background:var(--gt);border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:15px}
-.keybox{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.keybox input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:15px Inter,sans-serif;background:var(--bg);color:var(--ink)}
+:root{--ink:#191B2E;--ink3:#3E4262;--bg:#F5F0E7;--bg2:#EBE3D4;--card:#FFFDF8;--mute:#6C6982;--mute2:#8C88A2;--line:#DCD3C2;--hair:rgba(25,27,46,.10);
+--vio:#4E4C8E;--vio2:#33315F;--vio3:#8785C7;--vt:#EAE8F5;--vs:#F3F1FA;--jade:#2E7F6C;--jade2:#1D5C4D;--jt:#E3F0EC;--red:#BF5B4A;--red2:#8D3B2D;--rt:#F9EBE6;--gold:#BE9760;--gold2:#8A6B34;--gt:#F7EFDF;
+--sh1:0 1px 1px rgba(25,27,46,.04),0 2px 6px rgba(25,27,46,.06);--serif:Lora,Georgia,serif;--sans:Manrope,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans)}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 18px 40px}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.brand{display:flex;gap:12px;align-items:center}.seal{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#7B79C4,#3B3970);color:#fff;display:grid;place-items:center;font:700 22px "Noto Serif SC",serif;flex:none}
+h1{margin:0;font:700 25px/1.15 var(--serif);color:var(--vio2)}.sub{color:var(--mute);font-size:13.5px}
+.btn{border:0;background:var(--vio);color:#fff;border-radius:999px;padding:10px 18px;font:700 14.5px var(--sans);cursor:pointer}.btn:hover{background:var(--vio2)}.btn[disabled]{opacity:.6;cursor:wait}
+.note{background:var(--gt);border-radius:14px;padding:11px 16px;margin-bottom:12px;font-size:15px}
+.keybox{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.keybox input{flex:1;min-width:200px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:15px var(--sans);background:#fff}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.tabs2 button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:700 14px var(--sans);cursor:pointer}.tabs2 button.on{background:var(--vio);border-color:var(--vio);color:#fff}
 .empty{color:var(--mute)}
-.devs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:14px}.devs h3{margin:0 0 6px;font-size:18px}.devs .warn{color:var(--red);font-weight:700}.dv{display:grid;grid-template-columns:1fr auto;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}.dv:first-of-type{border-top:0}
-
-.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}.tabs2 button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font:700 14px Inter,sans-serif;cursor:pointer}.tabs2 button.on{background:#4E4C8E;border-color:#4E4C8E;color:#fff}
-.les{display:grid;gap:10px}.le{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.le.ready{border-left:6px solid #4E4C8E}.le .n{font-weight:700;font-size:18px;min-width:78px}.le .t{flex:1;min-width:200px;font-size:15px}.le .t small{display:block;color:var(--mute)}
-.le a.b{display:inline-block;background:#4E4C8E;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;text-decoration:none}.le a.b.s{background:var(--jt);color:var(--jade)}
-.le .soon{color:var(--mute);font-size:13px}
-.mat{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.mat a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}.mat a b{display:block}.mat a span{font-size:13.5px;color:var(--mute)}.mat a:hover{border-color:#8785C7}
-h2.sec{font-size:20px;margin:20px 0 10px}
+/* сводка */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.nums>div{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:11px 15px;box-shadow:var(--sh1)}
+.nums b{display:block;font:700 24px/1.1 var(--serif);color:var(--vio2)}.nums span{font-size:13px;color:var(--mute)}
+.nums .bar{height:7px;border-radius:9px;background:var(--bg2);margin-top:7px;overflow:hidden}.nums .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--jade),#4FA68D)}
+.nums .debt b{color:var(--red2)}.nums .ok b{color:var(--jade2)}
+/* календарь + день */
+.grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--hair);border-radius:18px;padding:14px 16px;box-shadow:var(--sh1)}
+.panel h3{margin:0 0 8px;font:700 18px var(--serif);color:var(--vio2)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wd{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute2);text-align:center;padding-bottom:2px}
+.t{position:relative;border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:54px;padding:5px 7px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;justify-content:space-between}
+.t:hover{border-color:var(--vio3)}.t.sel{outline:3px solid var(--vio);outline-offset:1px}
+.t .dn{font:700 17px/1 var(--serif)}.t .dn small{font:600 10.5px var(--sans);color:var(--mute);margin-left:3px}
+.t .st{font-size:12px;font-weight:800}.t .mb{display:block;height:6px;border-radius:6px;background:rgba(25,27,46,.10);overflow:hidden;margin-top:3px}.t .mb i{display:block;height:100%;border-radius:6px}.t.full .mb i{background:var(--jade)}.t.part .mb i{background:var(--gold)}.t.none .mb i{background:var(--red)}.t.fut .mb{background:transparent;border:1px dashed var(--line)}.t .lt{position:absolute;top:4px;right:6px;font-size:12px}
+.t.full{background:var(--jt);border-color:#9ccbbd}.t.full .st{color:var(--jade2)}
+.t.part{background:var(--gt);border-color:#e0c99e}.t.part .st{color:var(--gold2)}
+.t.none{background:var(--rt);border-color:#e9b9ad}.t.none .st{color:var(--red2)}
+.t.fut{background:transparent;border-style:dashed;color:var(--mute2)}.t.fut .st{color:var(--mute2);font-weight:600}
+.t.today{border-color:var(--vio);border-width:2.5px}.t.today .lt{right:58px}.t.today::after{content:"сегодня";position:absolute;top:5px;right:6px;font-size:10px;font-weight:800;color:var(--vio)}
+.t.exam{background:linear-gradient(135deg,#5D5BA6,#33315F);border-color:#33315F;color:#fff;cursor:default}.t.exam .st{color:#E6DCC4}
+.t.blank{visibility:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12.5px;color:var(--mute)}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px;border:1px solid var(--line)}
+.debts{font-size:14px}.debts button{border:1px solid #e9b9ad;background:var(--rt);color:var(--red2);border-radius:999px;padding:3px 10px;font:700 13px var(--sans);margin:3px 4px 0 0;cursor:pointer}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.chip{display:inline-block;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:800}.chip.full{background:var(--jt);color:var(--jade2)}.chip.part{background:var(--gt);color:var(--gold2)}.chip.none{background:var(--rt);color:var(--red2)}.chip.fut{background:var(--vs);color:var(--mute)}
+.task{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0}
+.task .ic{font-size:19px;line-height:1.2}.task .tt{font-weight:700;font-size:15px}
+.task .k{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.k.ri{background:var(--vt);color:var(--vio)}.k.bo{background:var(--jt);color:var(--jade2)}.k.or{background:var(--gt);color:var(--gold2)}.k.wr,.k.off{background:var(--bg2);color:var(--ink3)}
+.task .ds{font-size:13.5px;color:var(--mute);margin-top:2px}.task .ds b{color:var(--ink3)}
+.late{color:var(--gold2)!important;font-weight:700}.ontime{color:var(--jade2)!important;font-weight:700}.miss{color:var(--red2)!important;font-weight:700}
+.hint{font-size:13px;color:var(--mute);background:var(--vs);border-radius:10px;padding:8px 12px;margin-top:10px}
+details.more{margin-top:14px}details.more>summary{cursor:pointer;font-weight:700;color:var(--vio);font-size:14.5px;padding:6px 0}
+.act{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}.act:first-of-type{border-top:0}
+.devs{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:12px 16px}.devs h3{margin:0 0 6px;font:700 16px var(--serif)}.devs .warn{color:var(--red);font-weight:700}.dv{display:grid;grid-template-columns:1fr auto;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:14px}.dv:first-of-type{border-top:0}.tm{color:var(--mute);font-size:13px;white-space:nowrap}
+/* уроки и материалы */
+.les{display:grid;gap:10px}.le{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;box-shadow:var(--sh1)}
+.le.ready{border-left:6px solid var(--vio)}.le .n{font:700 17px var(--serif);min-width:78px;color:var(--vio2)}.le .t2{flex:1;min-width:200px;font-size:15px}
+.le a.b{display:inline-block;background:var(--vio);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;text-decoration:none}.le a.b.s{background:var(--jt);color:var(--jade2)}
+.mat{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.mat a{display:block;background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:14px 16px;color:var(--ink);text-decoration:none}.mat a b{display:block}.mat a span{font-size:13.5px;color:var(--mute)}.mat a:hover{border-color:var(--vio3)}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.wrap{padding:14px 12px 30px}.t .dn small{display:none}.t .st{font-size:10.5px}.t .lt{font-size:10px;right:3px}.cal{gap:4px}.t{min-height:50px;padding:4px 5px}.t .dn{font-size:15px}.t .st{font-size:11px}.t.today .lt{right:58px}.t.today::after{display:none}h1{font-size:21px}.nums b{font-size:22px}}
 </style></head><body><div class="wrap">
-<div class="top"><div><h1>Кабинет учителя: Соня</h1><div class="sub">Уроки, шпаргалки, материалы и прогресс Сони. Прогресс обновляется только по кнопке.</div></div>
-<div style="text-align:right"><button class="btn" id="go">↻ Обновить</button><div class="sub" id="stamp"></div></div></div>
+<div class="top"><div class="brand"><div class="seal">师</div><div><h1>Кабинет учителя: Соня</h1><div class="sub" id="stamp">Прогресс обновляется только по кнопке</div></div></div>
+<button class="btn" id="go">🔄 Обновить результаты</button></div>
 <div id="msg"></div>
-<div class="tabs2" id="tabs2"><button data-t="les" class="on">📚 Уроки</button><button data-t="mat">🗂 Материалы и методичка</button><button data-t="prog">📈 Прогресс Сони</button></div>
-<div id="t-les"></div><div id="t-mat" hidden></div>
-<div id="t-prog" hidden><div class="nums" id="nums"></div><div id="devs"></div><div id="days"></div></div></div>
+<div class="tabs2" id="tabs2"><button data-t="prog" class="on">📅 Прогресс Сони</button><button data-t="les">📚 Уроки</button><button data-t="mat">🗂 Материалы и методичка</button></div>
+<div id="t-prog"><div class="nums" id="nums"></div>
+ <div class="grid2"><div class="panel"><div class="dh"><h3>Дни плана</h3><div class="debts" id="debts"></div></div><div class="cal" id="cal"></div>
+  <div class="legend"><span><i style="background:var(--jt)"></i>всё сделано</span><span><i style="background:var(--gt)"></i>частично</span><span><i style="background:var(--rt)"></i>ничего</span><span><i style="background:transparent;border-style:dashed"></i>ещё впереди</span><span>⏰ доделывала позже</span></div></div>
+ <div class="panel" id="det"></div></div>
+ <details class="more"><summary>Когда Соня занималась (по датам)</summary><div class="panel" id="acts"></div></details>
+ <details class="more"><summary>Устройства, с которых открывали сайт</summary><div id="devs"></div></details>
+</div>
+<div id="t-les" hidden></div><div id="t-mat" hidden></div></div>
 <script>
+const PLAN=[[["ri", "Карточки: кирпичики и слова урока 1", ["rihter:d1"]], ["bo", "Боя, блок 2.2: «Разбор» + фазы 1–3", ["boya:2.2"]], ["or", "Как на экзамене: вопросительные слова", ["rihter:q1"]]], [["ri", "Новые слова Рихтера (29)", ["rihter:d2"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d1"]], ["bo", "Боя: иероглифы-кирпичики, блок 0.1 (37)", ["boya:c1"]], ["or", "Как на экзамене (имитация)", ["rihter:q1"]]], [["ri", "Новые слова Рихтера (29)", ["rihter:d3"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d2"]], ["bo", "Боя: иероглифы-кирпичики, блок 0.2 (37)", ["boya:c2"]], ["or", "Как на экзамене (имитация)", ["rihter:q1"]]], [["ri", "Новые слова Рихтера (29)", ["rihter:d4"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d3"]], ["bo", "Боя: глаголы-ядра, блок Г1 (15)", ["boya:g1"]], ["or", "Как на экзамене (имитация)", ["rihter:q1"]]], [["ri", "Новые слова Рихтера (29)", ["rihter:d5"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d4"]], ["bo", "Боя: глаголы-ядра, блок Г2 (15)", ["boya:g2", "boya:v1"]], ["or", "Как на экзамене (имитация)", ["rihter:q1"]]], [["ri", "Новые слова Рихтера (29)", ["rihter:d6"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d5"]], ["bo", "Боя: глаголы-ядра, блок Г3 (15)", ["boya:g3", "boya:v2"]], ["or", "Как на экзамене (имитация)", ["rihter:q1"]]], [["ri", "Новые слова Рихтера (29)", ["rihter:d7"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d6"]], ["bo", "Боя: глаголы-ядра, блок Г4 (15)", ["boya:g4", "boya:v3"]], ["or", "Как на экзамене (имитация)", ["rihter:q1"]]], [["ri", "Новые слова Рихтера (29)", ["rihter:d8"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d7"]], ["bo", "Новые слова Боя т.2 (33)", ["boya:d8"]], ["bo", "Боя: ветви глаголов, блок В4", ["boya:v4"]], ["or", "Текст 1 «Две инстанции»: читаем", []], ["or", "Устная: вопросы 1, 2, 3, 4", []]], [["ri", "Новые слова Рихтера (29)", ["rihter:d9"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d8"]], ["bo", "Новые слова Боя т.2 (33)", ["boya:d9"]], ["or", "Устная: вопросы 5, 6, 7", []]], [["ri", "Новые слова Рихтера (29)", ["rihter:d10"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d9"]], ["bo", "Новые слова Боя т.2 (33)", ["boya:d10"]], ["or", "Устная: вопросы 8, 9", []]], [["ri", "Новые слова Рихтера (29)", ["rihter:d11"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d10"]], ["bo", "Новые слова Боя т.2 (33)", ["boya:d11"]], ["or", "Текст 6 «Дело Ли»: читаем", []], ["or", "Устная: вопросы 46, 47, 48", []]], [["ri", "Новые слова Рихтера (29)", ["rihter:d12"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d11"]], ["bo", "Новые слова Боя т.2 (33)", ["boya:d12"]], ["or", "Устная: вопросы 49, 50, 51", []]], [["ri", "Новые слова Рихтера (29)", ["rihter:d13"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d12"]], ["bo", "Новые слова Боя т.2 (33)", ["boya:d13"]], ["or", "Устная: вопросы 52", []]], [["ri", "Новые слова Рихтера (29)", ["rihter:d14"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d13"]], ["bo", "Новые слова Боя т.2 (33)", ["boya:d14"]], ["bo", "Боя т.1: быстрый тест", []], ["or", "Текст 4 «Аньхой»: читаем", []], ["or", "Устная: вопросы 32, 33, 34", []]], [["ri", "Новые слова Рихтера (29)", ["rihter:d15"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d14"]], ["bo", "Новые слова Боя т.2 (33)", ["boya:d15"]], ["or", "Устная: вопросы 35, 36, 37", []]], [["ri", "Новые слова Рихтера (29)", ["rihter:d16"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d15"]], ["bo", "Новые слова Боя т.2 (33)", ["boya:d16"]], ["or", "Как на экзамене (имитация)", ["rihter:q1"]]], [["ri", "Новые слова Рихтера (29)", ["rihter:d17"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d16"]], ["bo", "Новые слова Боя т.2 (33)", ["boya:d17"]], ["or", "Текст 7 «Кража запасок»: читаем", []], ["or", "Устная: вопросы 53, 54, 55", []]], [["ri", "Новые слова Рихтера (29)", ["rihter:d18"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d17"]], ["bo", "Новые слова Боя т.2 (33)", ["boya:d18"]], ["or", "Устная: вопросы 56, 57, 58", []]], [["ri", "Новые слова Рихтера (29)", ["rihter:d19"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d18"]], ["bo", "Новые слова Боя т.2 (33)", ["boya:d19"]], ["or", "Текст 8 «Экскурсовод Линь»: читаем", []], ["or", "Устная: вопросы 59, 60, 61", []]], [["ri", "Новые слова Рихтера (29)", ["rihter:d20"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d19"]], ["bo", "Новые слова Боя т.2 (33)", ["boya:d20"]], ["or", "Устная: вопросы 62, 63, 64", []]], [["ri", "Новые слова Рихтера (29)", ["rihter:d21"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d20"]], ["bo", "Новые слова Боя т.2 (34)", ["boya:d21"]], ["bo", "Боя т.1: быстрый тест", []], ["or", "Как на экзамене (имитация)", ["rihter:q1"]]], [["ri", "Новые слова Рихтера (29)", ["rihter:d22"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d21"]], ["bo", "Новые слова Боя т.2 (34)", ["boya:d22"]], ["or", "Текст 2 «Законы о судах и судьях»: читаем", []], ["or", "Устная: вопросы 10, 11, 12, 13", []]], [["ri", "Новые слова Рихтера (29)", ["rihter:d23"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d22"]], ["bo", "Новые слова Боя т.2 (34)", ["boya:d23"]], ["or", "Устная: вопросы 14, 15, 16", []]], [["ri", "Новые слова Рихтера (29)", ["rihter:d24"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d23"]], ["bo", "Новые слова Боя т.2 (34)", ["boya:d24"]], ["or", "Текст 5 «Судебные издержки»: читаем", []], ["or", "Устная: вопросы 17, 38, 39, 40", []]], [["ri", "Новые слова Рихтера (30)", ["rihter:d25"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d24"]], ["bo", "Новые слова Боя т.2 (34)", ["boya:d25"]], ["or", "Устная: вопросы 41, 42, 43", []]], [["ri", "Новые слова Рихтера (30)", ["rihter:d26"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d25"]], ["bo", "Новые слова Боя т.2 (34)", ["boya:d26"]], ["or", "Устная: вопросы 44, 45", []]], [["ri", "Новые слова Рихтера (30)", ["rihter:d27"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d26"]], ["bo", "Новые слова Боя т.2 (34)", ["boya:d27"]], ["or", "Как на экзамене (имитация)", ["rihter:q1"]]], [["ri", "Новые слова Рихтера (30)", ["rihter:d28"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d27"]], ["bo", "Новые слова Боя т.2 (34)", ["boya:d28"]], ["bo", "Боя т.1: быстрый тест", []], ["or", "Как на экзамене (имитация)", ["rihter:q1"]]], [["ri", "Новые слова Рихтера (30)", ["rihter:d29"]], ["ri", "Повтор: вчерашние слова Рихтера", ["rihter:d28"]], ["bo", "Новые слова Боя т.2 (34)", ["boya:d29"]], ["or", "Как на экзамене (имитация)", ["rihter:q1"]]], [["ri", "Повтор слов Рихтера: ★ ошибки", []], ["bo", "Повтор слов Боя: ★ ошибки", []], ["or", "Текст 3 «Четыре конституции»: читаем", []], ["or", "Устная: вопросы 18, 19, 20, 21", []]], [["off", "Выходной", []]], [["ri", "Повтор слов Рихтера: ★ ошибки", []], ["bo", "Повтор слов Боя: ★ ошибки", []], ["or", "Устная: вопросы 22, 23, 24, 25, 26", []]], [["ri", "Повтор слов Рихтера: ★ ошибки", []], ["bo", "Повтор слов Боя: ★ ошибки", []], ["or", "Устная: вопросы 27, 28, 29, 30, 31", []], ["or", "Устная: все вопросы на слух", []]], [["ri", "Повтор слов Рихтера: ★ ошибки", []], ["bo", "Повтор слов Боя: ★ ошибки", []], ["or", "Устная: карточка с делом №1", []]], [["ri", "Повтор слов Рихтера: ★ ошибки", []], ["bo", "Повтор слов Боя: ★ ошибки", []], ["or", "Устная: карточка с делом №2", []]], [["ri", "Повтор слов Рихтера: ★ ошибки", []], ["bo", "Повтор слов Боя: ★ ошибки", []], ["or", "Устная: карточка с делом №3 + рассказы 1–4", []]], [["ri", "Повтор слов Рихтера: ★ ошибки", []], ["bo", "Повтор слов Боя: ★ ошибки", []], ["or", "Устная: карточка с делом №4 + рассказы 5–8", []]], [["ri", "Повтор слов Рихтера: ★ ошибки", []], ["bo", "Повтор слов Боя: ★ ошибки", []], ["or", "Устная: пробный экзамен №1", []]], [["ri", "Повтор слов Рихтера: ★ ошибки", []], ["bo", "Повтор слов Боя: ★ ошибки", []], ["or", "Устная: пробный экзамен №2", []]], [["ri", "Повтор слов Рихтера: ★ ошибки", []], ["bo", "Повтор слов Боя: ★ ошибки", []], ["or", "Устная: лёгкий прогон", []]]];
 const $=id=>document.getElementById(id),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const MO=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],WD=['вс','пн','вт','ср','чт','пт','сб'];
-let KEY='',ROWS=null;
+const MO=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],MS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],WD=['вс','пн','вт','ср','чт','пт','сб'];
+const KN={ri:'Рихтер',bo:'Боя',or:'Устная',wr:'Письменная',off:'Выходной'};
+let KEY='',ROWS=null,SEL=null;
 try{const m=location.hash.match(/k=([A-Za-z0-9]+)/);if(m){localStorage.setItem('sn-kab-key',m[1]);history.replaceState(null,'',location.pathname)}KEY=localStorage.getItem('sn-kab-key')||'';ROWS=JSON.parse(localStorage.getItem('sn-kab-rows')||'null')}catch(e){}
-const tm=a=>{const d=new Date(a);return d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})};
-const pj=v=>{try{return JSON.parse(v)}catch(e){return {}}};
+const p2=n=>String(n).padStart(2,'0'),dk=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const dt=i=>new Date(2026,11,2+i),tmS=a=>{const d=new Date(a);return d.getDate()+' '+MS[d.getMonth()]+' '+p2(d.getHours())+':'+p2(d.getMinutes())},dS=d=>d.getDate()+' '+MS[d.getMonth()];
+const sl=n=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?'слов':m===1?'слово':m>1&&m<5?'слова':'слов'};
+const tm=tmS,pj=v=>{try{return JSON.parse(v)}catch(e){return {}}};
+const dayDiff=(a,b)=>Math.round((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(b.getFullYear(),b.getMonth(),b.getDate()))/864e5);
 function msg(t){$('msg').innerHTML=t?'<div class="note">'+t+'</div>':''}
 function askKey(){msg('Нужен ключ кабинета (он в ссылке, которую прислал Claude). Можно вставить сюда:<div class="keybox"><input id="ki" placeholder="ключ"><button class="btn" id="ko">Сохранить</button></div>');$('ko').onclick=()=>{KEY=$('ki').value.trim();try{localStorage.setItem('sn-kab-key',KEY)}catch(e){}msg('');teach();load()}}
 async function load(){if(!KEY)return askKey();const b=$('go');b.disabled=true;b.textContent='Загружаю…';
   try{const r=await fetch('https://sonya-progress.ch-tutor-world.workers.dev/api/all?t='+Date.now(),{headers:{'X-Key':KEY},cache:'no-store'});if(r.status===401){KEY='';try{localStorage.removeItem('sn-kab-key')}catch(e){}return askKey()}
-    const j=await r.json();ROWS=j.rows;try{localStorage.setItem('sn-kab-rows',JSON.stringify(ROWS))}catch(e){}msg('')}
+    const j=await r.json();ROWS=j.rows;try{localStorage.setItem('sn-kab-rows',JSON.stringify(ROWS))}catch(e){}msg('');$('stamp').dataset.upd=tmS(Date.now())}
   catch(e){msg('Не получилось загрузить. Показаны последние сохранённые данные.')}
-  finally{b.disabled=false;b.textContent='↻ Обновить';render()}}
-function render(){if(!ROWS){$('days').innerHTML='<p class="empty">Нажми «Обновить».</p>';return}
-  const last=ROWS.length?Math.max(...ROWS.map(r=>r.at)):0;$('stamp').textContent=last?'последняя активность Сони: '+tm(last):'Соня ещё ничего не отмечала';
-  const ticks={},cards={},opens={};
-  ROWS.slice().reverse().forEach(r=>{if(r.k==='tick'){const v=pj(r.v);(ticks[r.d]=ticks[r.d]||{n:v.n||0,it:{}});ticks[r.d].n=v.n||ticks[r.d].n;ticks[r.d].it[r.i]={on:!!v.on,t:r.t,at:r.at}}
-    else if(r.k==='cards'){const d=new Date(r.at),dk=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');(cards[dk]=cards[dk]||[]).push(r)}});
-  const now=new Date(),todayK=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
-  const days=[];for(let d=new Date(2026,11,2);d<=new Date(2027,0,11);d.setDate(d.getDate()+1)){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(k>todayK)break;days.push([k,new Date(d)])}
-  let allN=0,allD=0,full=0;
-  const h=days.reverse().map(([k,d])=>{const T=ticks[k]||{n:0,it:{}},on=Object.values(T.it).filter(x=>x.on),C=cards[k]||[];
-    allN+=T.n;allD+=on.length;if(T.n&&on.length>=T.n)full++;
-    const cl=!T.n?'none':on.length>=T.n?'full':'';const c=!T.n?'<span class="c no">нет отметок</span>':`<span class="c ${on.length>=T.n?'ok':on.length?'mid':'no'}">${on.length} из ${T.n}</span>`;
-    return `<div class="day ${cl}"><div class="dh"><h3>${d.getDate()} ${MO[d.getMonth()]}, ${WD[d.getDay()]}</h3>${c}</div>`+
-      on.sort((a,b)=>a.at-b.at).map(x=>`<div class="row"><span>✅</span><span>${esc(x.t)}</span><span class="tm">${tm(x.at)}</span></div>`).join('')+
-      C.map(r=>{const v=pj(r.v);return `<div class="row cr"><span>🃏</span><span>${esc(r.t)}${v.mode==='star'?' (повтор ошибок)':''}: ${v.len} слов${v.e!=null?', ошибок '+v.e:''} · <span class="st">★ в блоке осталось ${v.stars}</span></span><span class="tm">${tm(r.at)}</span></div>`}).join('')+`</div>`}).join('');
-  $('nums').innerHTML=`<div><b>${allD} / ${allN}</b><span>заданий отмечено (по дням, где Соня что-то отмечала)</span></div><div><b>${full}</b><span>дней сделано полностью</span></div><div><b>${Math.max(0,Math.ceil((new Date(2027,0,12)-now)/864e5))}</b><span>дней до экзамена</span></div>`;
-  $('days').innerHTML=h||'<p class="empty">Пока пусто.</p>';devices()}
+  finally{b.disabled=false;b.textContent='🔄 Обновить результаты';render()}}
+
+/* Считаем по ДНЯМ ПЛАНА: задание дня засчитано, если
+   1) Соня поставила галочку у этого задания в этот день плана (когда угодно), или
+   2) она прошла колоду из этого задания (даже без галочки). Колода засчитывается одному заданию:
+      сначала заданию того же числа, иначе самому раннему несделанному прошлому дню, иначе следующему. */
+function compute(){
+  const today=new Date(),N=PLAN.length;
+  const S=PLAN.map((d,i)=>d.map(([c,t,bl])=>({c,t,bl,tick:null,card:null})));
+  const ticks={};ROWS.slice().sort((a,b)=>a.at-b.at).forEach(r=>{if(r.k!=='tick')return;const v=pj(r.v);ticks[r.d+'|'+r.t]={on:!!v.on,at:r.at}});
+  S.forEach((d,i)=>{const k=dk(dt(i));d.forEach(x=>{const tk=ticks[k+'|'+x.t];if(tk&&tk.on)x.tick=tk.at})});
+  // сеансы карточек: подряд идущие прогоны одной колоды (перерыв меньше часа) = один сеанс
+  const sess=[],open={};ROWS.filter(r=>r.k==='cards').sort((a,b)=>a.at-b.at).forEach(r=>{const v=pj(r.v),w=String(r.i||'').split(':')[0],id=String(r.i||'').split(':').slice(1).join(':').toLowerCase(),
+     nm=(((r.t||'').match(/блок ([^:]+):/)||[])[1]||'').toLowerCase(),key=w+'|'+id;let s=open[key];
+     if(!s||r.at-s.last>36e5){s=open[key]={w,ids:[id,nm],at:r.at,last:r.at,runs:[]};sess.push(s)}s.last=r.at;s.runs.push(v)});
+  sess.forEach(s=>{s.day=new Date(s.at);
+    const cand=[];S.forEach((d,i)=>d.forEach(x=>{if(!x.card&&x.bl.some(b=>{const[w,id]=b.split(':');return w===s.w&&s.ids.includes(id.toLowerCase())}))cand.push([i,x])}));
+    if(!cand.length)return;
+    const off=([i])=>dayDiff(s.day,dt(i));
+    // 1) галочка, поставленная сразу после колоды (в течение 30 минут), показывает, к какому дню она относится
+    const near=cand.filter(c=>c[1].tick&&c[1].tick>=s.at-6e4&&c[1].tick<=s.last+18e5).sort((a,b)=>a[1].tick-b[1].tick)[0];
+    const pick=near||cand.find(c=>off(c)===0&&!c[1].tick)||cand.find(c=>off(c)>0&&!c[1].tick)||cand.find(c=>off(c)<0&&!c[1].tick);
+    if(pick)pick[1].card=s});
+  S.forEach((d,i)=>d.forEach(x=>{const ts=[x.tick,x.card&&x.card.last].filter(Boolean);x.done=ts.length?Math.min(...ts):null;x.late=x.done?dayDiff(new Date(x.done),dt(i)):null}));
+  const ti=dayDiff(today,dt(0));
+  return {S,ti,N}}
+
+function stat(d){const n=d.length,k=d.filter(x=>x.done).length;return {n,k,cl:!n?'fut':k>=n?'full':k?'part':'none',late:d.some(x=>x.done&&x.late>0)}}
+function render(){
+  if(!ROWS){$('cal').innerHTML='<p class="empty" style="grid-column:1/-1">Нажми «Обновить результаты».</p>';return}
+  const real=ROWS.filter(r=>r.k!=='open'),last=real.length?Math.max(...real.map(r=>r.at)):0;
+  $('stamp').textContent=(last?'Соня последний раз занималась '+tmS(last):'Соня ещё ничего не делала')+($('stamp').dataset.upd?' · обновлено '+$('stamp').dataset.upd:'');
+  const {S,ti,N}=compute();
+  let due=0,dn=0,debt=0,debtDays=[],lateN=0,fullD=0,pastD=0,left=0;
+  S.forEach((d,i)=>{const s=stat(d);if(i<=ti){due+=s.n;dn+=s.k}else left+=s.n-s.k;
+    d.forEach(x=>{if(x.done&&x.late>0)lateN++});
+    if(i<ti){pastD++;if(s.k>=s.n)fullD++;else{debt+=s.n-s.k;debtDays.push([i,s.n-s.k])}}});
+  const exam=Math.max(0,dayDiff(new Date(2027,0,11),new Date()));
+  $('nums').innerHTML=`<div class="ok"><b>${dn} из ${due}</b><span>заданий сделано (дни плана по сегодня)</span><div class="bar"><i style="width:${due?Math.round(dn/due*100):0}%"></i></div></div>`+
+   `<div class="debt"><b>${debt}</b><span>${debt?`долгов: несделанные задания в ${debtDays.length} ${debtDays.length===1?'дне':'днях'}`:'долгов нет'}</span></div>`+
+   `<div><b>${fullD} из ${pastD}</b><span>прошедших дней закрыто полностью · ⏰ позже сделано заданий: ${lateN}</span></div>`+
+   `<div><b>${exam}</b><span>дней до экзамена (11 янв) · впереди ещё ${left} заданий</span></div>`;
+  // календарь с понедельника 30 ноября
+  const start=new Date(2026,10,30);let h=['пн','вт','ср','чт','пт','сб','вс'].map(w=>`<div class="wd">${w}</div>`).join('');
+  for(let d=new Date(start);d<=new Date(2027,0,17);d.setDate(d.getDate()+1)){const i=dayDiff(d,dt(0));
+    if(dk(d)==='2027-01-11'){h+=`<div class="t exam"><span class="dn">11<small style="color:#E6DCC4">янв</small></span><span class="st">ЭКЗАМЕН</span></div>`;continue}
+    if(i<0||i>=N){h+='<div class="t blank"></div>';continue}
+    const s=stat(S[i]),fut=i>ti,cl=fut?'fut':s.cl,showM=d.getDate()===1||i===0||d.getDay()===1;
+    h+=`<button class="t ${cl}${i===ti?' today':''}${i===SEL?' sel':''}" data-i="${i}" title="${d.getDate()} ${MO[d.getMonth()]}"><span class="dn">${d.getDate()}${showM?`<small>${MS[d.getMonth()]}</small>`:''}</span>${s.late&&!fut?'<span class="lt" title="часть сделана позже">⏰</span>':''}<span><span class="st">${fut?s.n+' зад.':s.k>=s.n?'✓ все '+s.n:s.k+' из '+s.n}</span><span class="mb"><i style="width:${fut?0:Math.round(s.k/s.n*100)}%"></i></span></span></button>`}
+  $('cal').innerHTML=h;
+  $('debts').innerHTML=debtDays.length?'<b>Долги:</b> '+debtDays.map(([i,n])=>`<button data-i="${i}">${dS(dt(i))}: ${n}</button>`).join(''):'<span class="ontime">Долгов нет 🎉</span>';
+  document.querySelectorAll('#cal [data-i],#debts [data-i]').forEach(b=>b.onclick=()=>{SEL=+b.dataset.i;render()});
+  if(SEL==null)SEL=Math.min(Math.max(ti,0),N-1);
+  day(S,SEL,ti);acts(S);devices()}
+
+function day(S,i,ti){const d=dt(i),s=stat(S[i]),fut=i>ti;
+  const chip=fut?`<span class="chip fut">ещё впереди</span>`:s.k>=s.n?`<span class="chip full">сделано всё</span>`:s.k?`<span class="chip part">сделано ${s.k} из ${s.n}</span>`:`<span class="chip none">ничего не сделано</span>`;
+  $('det').innerHTML=`<div class="dh"><h3>День ${i+1} · ${d.getDate()} ${MO[d.getMonth()]}, ${WD[d.getDay()]}</h3>${chip}</div>`+S[i].map(x=>{
+    let ds='';
+    if(x.done){const w=new Date(x.done),when=x.late>0?`<span class="late">⏰ сделано позже: ${tmS(x.done)}</span>`:x.late<0?`<span class="ontime">сделано заранее: ${tmS(x.done)}</span>`:`<span class="ontime">вовремя, ${p2(w.getHours())}:${p2(w.getMinutes())}</span>`;
+      const how=x.tick?'':' · галочку не поставила, засчитано по карточкам';ds=when+how}
+    else ds=fut?'':i===ti?'пока не сделано':'<span class="miss">не сделано</span>';
+    if(x.card){const r=x.card.runs,full=r.find(v=>v.mode!=='star'),lastS=r[r.length-1].stars;
+      ds+='<br>Карточки: '+(full?`прошла ${full.len} ${sl(full.len)}, ошибок с первого раза ${full.e}`:`повторила слова с ошибками (★): ${r[0].len} ${sl(r[0].len)}`)+(lastS!=null?(lastS?` · ещё не выучено ${lastS} ${sl(lastS)}`:' · все ошибки исправила ✓'):'')}
+    return `<div class="task"><span class="ic">${x.done?'✅':fut?'▫️':'⬜'}</span><div><div class="tt"><span class="k ${x.c}">${KN[x.c]||''}</span>${esc(x.t)}</div>${ds?`<div class="ds">${ds}</div>`:''}</div></div>`}).join('')+
+   `<div class="hint">Задание засчитывается своему дню плана, даже если Соня сделала его в другой день. Пройденная колода карточек засчитывается сама, без галочки.</div>`}
+
+function acts(S){const by={};
+  S.forEach((d,i)=>d.forEach(x=>{if(!x.done)return;const k=dk(new Date(x.done));(by[k]=by[k]||{n:0,days:new Set()}).n++;by[k].days.add(i)}));
+  const ks=Object.keys(by).sort().reverse();
+  $('acts').innerHTML=ks.length?ks.map(k=>{const[y,m,dd]=k.split('-');return `<div class="act"><b>${+dd} ${MS[m-1]}</b><span>сделала ${by[k].n} зад. · за дни плана: ${[...by[k].days].sort((a,b)=>a-b).map(i=>dS(dt(i))).join(', ')}</span></div>`}).join(''):'<p class="empty">Пока ничего.</p>'}
 
 function uaName(u){u=u||'';const os=/iPhone/.test(u)?'iPhone':/iPad/.test(u)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac OS/.test(u)?'Mac':/Linux/.test(u)?'Linux':'?';
   const br=/YaBrowser/.test(u)?'Яндекс Браузер':/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Firefox/.test(u)?'Firefox':/CriOS|Chrome/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'браузер';return os+', '+br}
@@ -88,12 +181,12 @@ const LES=[[1, "Рихтер: текст 1 «Система двух инста�
 const pad=n=>String(n).padStart(2,'0');
 function teach(){if(!KEY){$('t-les').innerHTML='';$('t-mat').innerHTML='';return}
  $('t-les').innerHTML='<p class="sub" style="margin-top:0">Каждый урок ~90 минут: сначала Рихтер (~50 мин), потом Боя (~35–40 мин). Все нужные ссылки уже внутри урока. Шпаргалка удобна с телефона: все слова, термины, пиньинь и переводы урока.</p><div class="les">'+
-  LES.map(([n,t,r])=>`<div class="le ${r?'ready':''}"><span class="n">Урок ${n}</span><span class="t">${esc(t)}</span>${r?`<a class="b" href="urok-${pad(n)}.html">Открыть урок</a><a class="b s" href="shpora-${pad(n)}.html">Шпаргалка</a>`:''}</div>`).join('')+'</div>';
+  LES.map(([n,t,r])=>`<div class="le ${r?'ready':''}"><span class="n">Урок ${n}</span><span class="t2">${esc(t)}</span>${r?`<a class="b" href="urok-${pad(n)}.html">Открыть урок</a><a class="b s" href="shpora-${pad(n)}.html">Шпаргалка</a>`:''}</div>`).join('')+'</div>';
  const M=[['Методичка уроков','https://claude.ai/artifact/PKcqdm4APRqpz6tyRJrhSg','план всех 21 урока, как вести (откроется в Claude)'],
   ['Расписание Сони','index.html','что Соня делает каждый день, с галочками'],['Карточки Рихтера','rihter.html','юридические слова по блокам'],['Карточки Боя','boya.html','лексика Боя по блокам'],
   ['64 вопроса устной','ustnaya.html','ответы и тренажёр на слух'],['Рассказы и карточки с делом','rasskazy.html','мини-рассказы по 8 текстам и дела'],['Тренажёр письменной','pismennaya.html','конструкции и пробные контрольные'],
   ['Классные уроки Рихтера (слайды)','https://claude.ai/artifact/SE8YNHeLfp3A774A157pks','прежняя версия, 21 урок (откроется в Claude)'],['Классные уроки Боя (слайды)','https://claude.ai/artifact/8qz8txCsxfQRbQs3FV9H4y','прежняя версия (откроется в Claude)']];
  $('t-mat').innerHTML='<p class="sub" style="margin-top:0">Страницы сайта Сони открываются здесь же. С этого устройства твои клики не попадают в прогресс Сони.</p><div class="mat">'+M.map(([t,h,d])=>`<a href="${h}" target="_blank" rel="noopener"><b>${esc(t)} ↗</b><span>${esc(d)}</span></a>`).join('')+'</div>'}
 document.querySelectorAll('#tabs2 button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs2 button').forEach(x=>x.classList.toggle('on',x===b));['les','mat','prog'].forEach(t=>$('t-'+t).hidden=t!==b.dataset.t)});
-$('go').onclick=()=>{document.querySelector('#tabs2 [data-t=prog]').click();load()};teach();render();if(KEY&&!ROWS)load();if(!KEY)askKey();
+$('go').onclick=()=>{document.querySelector('#tabs2 [data-t=prog]').click();load()};teach();render();if(KEY)load();else askKey();
 </script></body></html>
